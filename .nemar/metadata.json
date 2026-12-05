@@ -1,0 +1,77 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Hyung-Chul Lee": {},
+    "Chul-Woo Jung": {
+      "orcid": "0000-0001-7876-8659"
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.13026/czw8-9p62",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1038/s41597-022-01411-5",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm001140",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm001140",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "eeg"
+  ],
+  "resource_type_specific": "EEG Dataset",
+  "sizes": [
+    "46.45 GB (8893 files)"
+  ],
+  "formats": [
+    ".bdf",
+    ".json",
+    ".md",
+    ".tsv",
+    ".yml"
+  ],
+  "description": "This dataset is a BIDS-EEG conversion of the VitalDB open database, containing intra-operative two-channel frontal EEG recorded by a BIS monitor from surgical patients at Seoul National University Hospital. It includes 8892 recordings from 5552 surgical cases (about 18,036 hours at 128 Hz), along with case event markers and a clinical participants table. The conversion is signal-identical to the upstream PhysioNet release.",
+  "methods_description": "EEG was recorded at 128 Hz with a Covidien BIS Vista monitor during surgery and anaesthesia. Upstream .vital files were read with a custom reader and the samples were written unchanged to 24-bit BDF with a 0.05 uV digital step. A new run begins wherever the EEG track has a gap longer than 1 s or missing samples. Runs shorter than 1 s were dropped.",
+  "keywords": [
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "intra-operative monitoring"
+    },
+    {
+      "term": "Bispectral Index Monitors"
+    },
+    {
+      "term": "Anesthesia",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000758"
+    },
+    {
+      "term": "Vital Signs",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D055986"
+    },
+    {
+      "term": "surgery"
+    }
+  ],
+  "source_hash": "3055022cbfa60755eac8abcd569e236c2dc295296995731b4a9fb10da65ce7d3"
+}
