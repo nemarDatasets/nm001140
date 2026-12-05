@@ -1,0 +1,4 @@
+filename	duration	onset_from_first_run
+eeg/sub-6090_task-surgery_run-01_eeg.bdf	11034.125	0.000
+eeg/sub-6090_task-surgery_run-02_eeg.bdf	7859.375	11053.311
+eeg/sub-6090_task-surgery_run-03_eeg.bdf	610.125	18930.039

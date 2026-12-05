@@ -1,0 +1,9 @@
+filename	duration	onset_from_first_run
+eeg/sub-4409_task-surgery_run-01_eeg.bdf	490.125	0.000
+eeg/sub-4409_task-surgery_run-02_eeg.bdf	336.375	496.273
+eeg/sub-4409_task-surgery_run-03_eeg.bdf	39.500	849.005
+eeg/sub-4409_task-surgery_run-04_eeg.bdf	6.500	895.329
+eeg/sub-4409_task-surgery_run-05_eeg.bdf	89.125	917.204
+eeg/sub-4409_task-surgery_run-06_eeg.bdf	42.000	1490.280
+eeg/sub-4409_task-surgery_run-07_eeg.bdf	1018.250	1996.267
+eeg/sub-4409_task-surgery_run-08_eeg.bdf	13117.250	3035.574

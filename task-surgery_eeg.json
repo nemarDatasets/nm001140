@@ -1,0 +1,22 @@
+{
+  "TaskName": "surgery",
+  "TaskDescription": "Continuous intra-operative recording of the BIS monitor EEG during surgery under anaesthesia",
+  "SamplingFrequency": 128,
+  "EEGReference": "n/a",
+  "EEGGround": "n/a",
+  "PowerLineFrequency": "n/a",
+  "SoftwareFilters": "n/a",
+  "HardwareFilters": "n/a",
+  "EEGChannelCount": 2,
+  "EOGChannelCount": 0,
+  "ECGChannelCount": 0,
+  "EMGChannelCount": 0,
+  "MiscChannelCount": 0,
+  "TriggerChannelCount": 0,
+  "RecordingType": "continuous",
+  "Manufacturer": "Covidien",
+  "ManufacturersModelName": "BIS Vista",
+  "InstitutionName": "n/a",
+  "CogAtlasID": "n/a",
+  "EEGPlacementScheme": "n/a"
+}

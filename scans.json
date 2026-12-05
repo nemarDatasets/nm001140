@@ -1,0 +1,10 @@
+{
+  "duration": {
+    "Description": "Duration of the EEG file",
+    "Units": "s"
+  },
+  "onset_from_first_run": {
+    "Description": "Start of this EEG file relative to the start of the first EEG file of the same case, on the upstream recording clock",
+    "Units": "s"
+  }
+}

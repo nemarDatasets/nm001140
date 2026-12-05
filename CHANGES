@@ -1,0 +1,10 @@
+1.0.1 2026-12-05
+  - normalized SourceDatasets DOI to bare identifier.
+  - added README citation section.
+  - added conditional licence and ethics status section.
+  - added factual at-a-glance summary.
+  - Version in dataset_description.json set to 1.0.1 (was 1.0.0).
+
+1.0.0 2026-12-05
+  - Initial BIDS conversion of the BIS-monitor EEG tracks of VitalDB v1.0.0 (PhysioNet, doi:10.13026/czw8-9p62).
+  - Each upstream surgical case with an EEG waveform is one subject; recordings are split where the upstream EEG track has gaps.

@@ -1,0 +1,3 @@
+name	type	units	sampling_frequency	description	status
+EEG1_WAV	EEG	uV	128	BIS monitor EEG wave, channel 1 (upstream track BIS/EEG1_WAV)	good
+EEG2_WAV	EEG	uV	128	BIS monitor EEG wave, channel 2 (upstream track BIS/EEG2_WAV)	good

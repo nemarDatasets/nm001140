@@ -1,0 +1,19 @@
+{
+  "onset": {
+    "Description": "Seconds from the first sample of this recording file (negative: before it)",
+    "Units": "s"
+  },
+  "duration": {
+    "Description": "Event duration; the upstream EVENT track holds instants",
+    "Units": "s"
+  },
+  "trial_type": {
+    "Description": "Upstream EVENT track label",
+    "Levels": {
+      "Case started": "Recording of the case started",
+      "Surgery started": "Surgery started",
+      "Surgery finished": "Surgery finished",
+      "Case finished": "Recording of the case finished"
+    }
+  }
+}
