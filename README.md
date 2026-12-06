@@ -6,13 +6,14 @@ were converted; all other VitalDB tracks were left out (see "What was left out")
 
 ## What VitalDB is
 
-VitalDB is an open dataset built by the Department of Anesthesiology and Pain Medicine of Seoul National University
-Hospital (Lee et al., 2022, Scientific Data 9:279, doi:10.1038/s41597-022-01411-5). It holds 6388 surgical cases of 6090
+VitalDB is an open dataset from Seoul National University Hospital, Seoul, Korea (Lee et al., 2022, Scientific Data
+9:279, doi:10.1038/s41597-022-01411-5). It holds 6388 surgical cases of 6090
 patients who had non-cardiac (general, thoracic, urological or gynaecological) surgery under general anaesthesia, spinal
 anaesthesia or sedation/analgesia at Seoul National University Hospital. During each case the Vital Recorder program
 stored the signals of the monitoring devices in use (196 parameters in total, 16 to 129 per case) in one `.vital` case
 file; perioperative patient information was taken from the hospital's electronic medical records. The brain monitor was
-a BIS Vista ("BIS Vista TM, Medtronic, Dublin, Ireland" in the record; BIS 4.1 engine), which delivers two EEG waveform
+a BIS Vista ("BIS Vista TM, Medtronic, Dublin, Ireland" in the record; BIS 4.1 engine per the paper's device table),
+which delivers two EEG waveform
 tracks, `BIS/EEG1_WAV` and `BIS/EEG2_WAV` ("EEG wave from channel 1"
 and "... channel 2", 128 Hz, microvolts, upstream `track_names.csv`).
 
@@ -33,18 +34,20 @@ more than one included case (161 have 2, 13 have 3, 3 have 4, 1 has 5, 2 have 6 
 ## Files
 
 - `sub-*/ses-*/eeg/*_eeg.bdf`: channels `EEG1_WAV` and `EEG2_WAV`, 128 Hz, 24-bit BDF with a 0.05 uV digital step. The
-  upstream sample values lie on this grid and were written unchanged (no filtering, resampling or re-referencing).
+  upstream sample values lie on this grid (to within float32 rounding, below 0.001 uV) and were written unchanged (no
+  filtering, resampling or re-referencing).
 - `sub-*/ses-*/eeg/*_events.tsv`: the upstream case event markers ("Case started", "Surgery started", "Surgery finished",
   "Case finished"). Each marker is in the events file of the run during which it occurred, or of the nearest run, with
   its onset in seconds from the first sample of that run (negative: before it).
 - `sub-*/ses-*/*_scans.tsv`: duration of each run and its start (`onset_in_case`) in seconds after the first converted
-  EEG sample of the case, on the upstream relative clock.
+  EEG sample of the case, on the upstream relative clock (in the 4 cases whose first segment was left out as flat, see
+  "What was left out", no remaining run starts at 0).
 - `participants.tsv`: per patient, `sex` (identical across a patient's cases) and `n_cases` (sessions in this dataset).
-- `sub-*/sub-*_sessions.tsv`: per case, the other columns of the upstream `clinical_data.csv` as published (case,
+- `sub-*/sub-*_sessions.tsv`: per case, the other columns of the upstream `clinical_data.csv` as published (case end,
   anaesthesia and operation start/end offsets, age, height, weight, ASA class, department, diagnosis, operation,
   preoperative laboratory values, intra-operative fluids and drugs, outcomes). The upstream age '>89' is given as n/a with
-  `age_over_89` = 1. The admission and discharge offsets (`adm`, `dis`) and `casestart` (always 0) were not carried
-  over. Column descriptions are in `sessions.json`.
+  `age_over_89` = 1. `subjectid` and `caseid` are the subject and session labels. The admission and discharge offsets
+  (`adm`, `dis`) and `casestart` (always 0) were not carried over. Column descriptions are in `sessions.json`.
 
 ## What was left out
 
@@ -67,8 +70,9 @@ The upstream `.vital` files were read with a small custom reader and the EEG sam
 wherever the upstream EEG track has a time gap longer than 1 s or contains missing (NaN) or non-finite samples; those
 samples are dropped, not filled, and segments shorter than 1 s are dropped. Gaps shorter than 1 s between packets are
 treated as clock jitter and not marked. 2352 of the 5552 cases have more than one run; there are 8892 recordings in total.
-Upstream shifted all times so that each case file starts at 0. In the BDF headers the patient and recording fields hold
-only the placeholder "X", and the start date and time are fixed at 01.01.85 00.00.00.
+Upstream shifted all times so that each case file starts at 0. In the BDF headers the patient field is "X X X X" and the
+recording field "Startdate X X X X" (the EDF+ placeholders for unknown values), and the start date and time are fixed at
+01.01.85 00.00.00.
 
 ## Recording hours
 
