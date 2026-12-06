@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
-  "description": "This dataset provides intra-operative two-channel EEG from the BIS monitor of surgical patients, converted to BIDS-EEG from VitalDB version 1.0.0 on PhysioNet. It covers 5331 patients and 5552 surgical cases recorded at Seoul National University Hospital, with 18,036 hours of EEG at 128 Hz across 8,892 recordings. Case event markers and the clinical table are included. All other VitalDB tracks were omitted.",
-  "methods_description": "Signals were recorded with the Vital Recorder program from a BIS Vista monitor (BIS 4.1 engine), which delivers two EEG waveform channels at 128 Hz. The upstream .vital files were read with a custom reader and the samples written unchanged to 24-bit BDF. A new run starts at any gap longer than 1 s or at missing samples. Perioperative patient information was taken from the hospital's electronic medical records.",
+  "description": "Intra-operative two-channel EEG recorded from the BIS monitor in surgical patients at Seoul National University Hospital, converted to BIDS-EEG from VitalDB version 1.0.0. It covers 5331 patients and 5552 surgical cases (about 18,036 hours of 128 Hz EEG in 8892 recordings), with case event markers and a clinical table with perioperative information. Other VitalDB tracks were left out of the conversion. The listed authors (Lee, Jung) are those of the PhysioNet release (doi:10.13026/czw8-9p62) from which the data were converted; the associated Scientific Data paper (doi:10.1038/s41597-022-01411-5) additionally lists Park, Yoon, Yang and Park as authors.",
+  "methods_description": "EEG was recorded with a BIS Vista monitor (two waveform channels, 128 Hz) by the Vital Recorder program during surgery under general anaesthesia, spinal anaesthesia or sedation. Upstream .vital files were read and the samples written unchanged to 24-bit BDF. A new run starts wherever the EEG track has a gap longer than 1 s or missing samples.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,9 +17,9 @@
       "term": "EEG"
     },
     {
-      "term": "Intraoperative Period",
+      "term": "Electroencephalography",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D007432"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     },
     {
       "term": "Anesthesia, General",
@@ -27,13 +27,23 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D000768"
     },
     {
-      "term": "BIS monitor"
+      "term": "intra-operative monitoring"
+    },
+    {
+      "term": "bispectral index"
     },
     {
       "term": "vital signs"
     },
     {
-      "term": "surgical patients"
+      "term": "surgery"
+    },
+    {
+      "term": "Monitoring, Intraoperative",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "BIS monitor"
     }
   ],
   "related_identifiers": [
@@ -73,5 +83,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "04c376fd2949ce2515c4f4d2e72a2e656c85c039e8ba761f821029cd7f8c3e12"
+  "source_hash": "d2afa1b2c60e604d939849832bae859696497c8826cd7a0b980b0a70ce3fbd9d"
 }
