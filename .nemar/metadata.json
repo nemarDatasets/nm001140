@@ -1,12 +1,41 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
+  "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
+  "description": "This dataset provides intra-operative two-channel EEG from the BIS monitor of surgical patients, converted to BIDS-EEG from VitalDB version 1.0.0 on PhysioNet. It covers 5331 patients and 5552 surgical cases recorded at Seoul National University Hospital, with 18,036 hours of EEG at 128 Hz across 8,892 recordings. Case event markers and the clinical table are included. All other VitalDB tracks were omitted.",
+  "methods_description": "Signals were recorded with the Vital Recorder program from a BIS Vista monitor (BIS 4.1 engine), which delivers two EEG waveform channels at 128 Hz. The upstream .vital files were read with a custom reader and the samples written unchanged to 24-bit BDF. A new run starts at any gap longer than 1 s or at missing samples. Perioperative patient information was taken from the hospital's electronic medical records.",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
   "authors": {
     "Hyung-Chul Lee": {},
     "Chul-Woo Jung": {
       "orcid": "0000-0001-7876-8659"
     }
   },
+  "keywords": [
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "Intraoperative Period",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D007432"
+    },
+    {
+      "term": "Anesthesia, General",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000768"
+    },
+    {
+      "term": "BIS monitor"
+    },
+    {
+      "term": "vital signs"
+    },
+    {
+      "term": "surgical patients"
+    }
+  ],
   "related_identifiers": [
     {
       "identifier": "10.13026/czw8-9p62",
@@ -29,14 +58,11 @@
       "relation_type": "IsDescribedBy"
     }
   ],
-  "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
-  "license": "CC-BY-4.0",
-  "dataset_type": "raw",
   "resource_type_general": "Dataset",
+  "resource_type_specific": "EEG Dataset",
   "modalities": [
     "eeg"
   ],
-  "resource_type_specific": "EEG Dataset",
   "sizes": [
     "46.45 GB (8893 files)"
   ],
@@ -47,31 +73,5 @@
     ".tsv",
     ".yml"
   ],
-  "description": "This dataset is a BIDS-EEG conversion of the VitalDB open database, containing intra-operative two-channel EEG recorded by a BIS monitor from surgical patients at Seoul National University Hospital. It includes 8892 recordings from 5552 surgical cases of 5331 patients (about 18,036 hours at 128 Hz); each patient is one BIDS subject and each surgical case one session, with case event markers and the upstream clinical table. The two BIS EEG waveform tracks are written sample for sample as published in the upstream PhysioNet release; all other upstream tracks were left out.",
-  "methods_description": "EEG was recorded at 128 Hz with a BIS Vista monitor (Medtronic) during surgery and anaesthesia. Upstream .vital files were read with a custom reader and the samples were written unchanged to 24-bit BDF with a 0.05 uV digital step. A new run begins wherever the EEG track has a gap longer than 1 s or missing samples. Segments shorter than 1 s were dropped.",
-  "keywords": [
-    {
-      "term": "EEG"
-    },
-    {
-      "term": "intra-operative monitoring"
-    },
-    {
-      "term": "Bispectral Index Monitors"
-    },
-    {
-      "term": "Anesthesia",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D000758"
-    },
-    {
-      "term": "Vital Signs",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D055986"
-    },
-    {
-      "term": "surgery"
-    }
-  ],
-  "source_hash": "3055022cbfa60755eac8abcd569e236c2dc295296995731b4a9fb10da65ce7d3"
+  "source_hash": "04c376fd2949ce2515c4f4d2e72a2e656c85c039e8ba761f821029cd7f8c3e12"
 }
