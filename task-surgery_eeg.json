@@ -14,9 +14,10 @@
   "MiscChannelCount": 0,
   "TriggerChannelCount": 0,
   "RecordingType": "continuous",
-  "Manufacturer": "Covidien",
+  "Manufacturer": "Medtronic",
   "ManufacturersModelName": "BIS Vista",
-  "InstitutionName": "n/a",
+  "InstitutionName": "Seoul National University Hospital",
   "CogAtlasID": "n/a",
-  "EEGPlacementScheme": "n/a"
+  "EEGPlacementScheme": "n/a",
+  "SoftwareVersions": "BIS 4.1 engine"
 }

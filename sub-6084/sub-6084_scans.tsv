@@ -1,8 +1,0 @@
-filename	duration	onset_from_first_run
-eeg/sub-6084_task-surgery_run-01_eeg.bdf	4189.250	0.000
-eeg/sub-6084_task-surgery_run-02_eeg.bdf	17986.375	4211.199
-eeg/sub-6084_task-surgery_run-03_eeg.bdf	663.625	23652.417
-eeg/sub-6084_task-surgery_run-04_eeg.bdf	1144.625	25456.342
-eeg/sub-6084_task-surgery_run-05_eeg.bdf	610.500	35904.462
-eeg/sub-6084_task-surgery_run-06_eeg.bdf	3111.750	37043.115
-eeg/sub-6084_task-surgery_run-07_eeg.bdf	6526.750	40174.425

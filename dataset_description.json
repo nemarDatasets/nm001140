@@ -7,9 +7,9 @@
     "Hyung-Chul Lee",
     "Chul-Woo Jung"
   ],
-  "HowToAcknowledge": "Please cite the original data release (doi:10.13026/czw8-9p62) and the associated publication (doi:10.1038/s41597-022-01411-5).",
+  "HowToAcknowledge": "Please cite the original data release (Lee, H.-C., Jung, C.-W. (2022), VitalDB version 1.0.0, PhysioNet, doi:10.13026/czw8-9p62) and the associated publication (doi:10.1038/s41597-022-01411-5).",
   "EthicsApprovals": [
-    "The acquisition and free disclosure of the data was approved by the Institutional Review Board of Seoul National University Hospital (H-1408-101-605). The study was also registered at clinicaltrials.gov (NCT02914444). Written informed consent was waived due to anonymity of the data. Data collection was performed in accordance with relevant guidelines and regulations of the institutional Ethics Committee. (PhysioNet project page, Ethics section)"
+    "The acquisition and free disclosure of the data was approved by the Institutional Review Board of Seoul National University Hospital (H-1408-101-605). The study was also registered at clinicaltrials.gov (NCT02914444). Written informed consent was waived due to anonymity of the data. Data collection was performed in accordance with relevant guidelines and regulations of the institutional Ethics Committee."
   ],
   "SourceDatasets": [
     {
@@ -22,5 +22,5 @@
     "https://doi.org/10.1038/s41597-022-01411-5",
     "https://physionet.org/content/vitaldb/1.0.0/"
   ],
-  "Version": "1.0.1"
+  "Version": "1.1.0"
 }

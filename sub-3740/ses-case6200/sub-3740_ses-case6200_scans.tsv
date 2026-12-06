@@ -1,0 +1,3 @@
+filename	duration	onset_in_case
+eeg/sub-3740_ses-case6200_task-surgery_run-01_eeg.bdf	10564.750	0.000
+eeg/sub-3740_ses-case6200_task-surgery_run-02_eeg.bdf	1753.750	10583.882

@@ -3,8 +3,8 @@
     "Description": "Duration of the EEG file",
     "Units": "s"
   },
-  "onset_from_first_run": {
-    "Description": "Start of this EEG file relative to the start of the first EEG file of the same case, on the upstream recording clock",
+  "onset_in_case": {
+    "Description": "Start of this EEG file after the first converted EEG sample of the same case (session), on the upstream relative clock. In 4 cases the first segment was left out as flat, so no remaining file of those cases starts at 0.",
     "Units": "s"
   }
 }

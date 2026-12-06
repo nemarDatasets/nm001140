@@ -1,0 +1,16 @@
+filename	duration	onset_in_case
+eeg/sub-2446_ses-case4143_task-surgery_run-01_eeg.bdf	1805.625	0.000
+eeg/sub-2446_ses-case4143_task-surgery_run-02_eeg.bdf	1412.250	1821.907
+eeg/sub-2446_ses-case4143_task-surgery_run-03_eeg.bdf	203.875	3658.915
+eeg/sub-2446_ses-case4143_task-surgery_run-04_eeg.bdf	5446.875	4396.360
+eeg/sub-2446_ses-case4143_task-surgery_run-05_eeg.bdf	5984.500	9847.723
+eeg/sub-2446_ses-case4143_task-surgery_run-06_eeg.bdf	1156.000	15952.109
+eeg/sub-2446_ses-case4143_task-surgery_run-07_eeg.bdf	64.625	17120.309
+eeg/sub-2446_ses-case4143_task-surgery_run-08_eeg.bdf	149.500	17200.920
+eeg/sub-2446_ses-case4143_task-surgery_run-09_eeg.bdf	110.875	17485.686
+eeg/sub-2446_ses-case4143_task-surgery_run-10_eeg.bdf	275.875	17612.097
+eeg/sub-2446_ses-case4143_task-surgery_run-11_eeg.bdf	17.125	18128.341
+eeg/sub-2446_ses-case4143_task-surgery_run-12_eeg.bdf	53.750	18235.691
+eeg/sub-2446_ses-case4143_task-surgery_run-13_eeg.bdf	10.500	18308.509
+eeg/sub-2446_ses-case4143_task-surgery_run-14_eeg.bdf	1287.500	18525.586
+eeg/sub-2446_ses-case4143_task-surgery_run-15_eeg.bdf	10413.750	19829.228

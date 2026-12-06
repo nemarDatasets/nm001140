@@ -1,68 +1,97 @@
 # VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients
 
-Intra-operative BIS-monitor EEG from surgical patients, converted to BIDS-EEG from the VitalDB open dataset (version 1.0.0).
+Intra-operative two-channel EEG from the BIS monitor of surgical patients, converted to BIDS-EEG from VitalDB version 1.0.0
+on PhysioNet (doi:10.13026/czw8-9p62). Only the two BIS EEG waveform tracks, the case event markers and the clinical table
+were converted; all other VitalDB tracks were left out (see "What was left out").
 
-## Overview
+## What VitalDB is
 
-VitalDB records vital signs automatically during surgery and anaesthesia at Seoul National University Hospital. This
-release contains only the two-channel EEG waveform (frontal EEG as delivered by the BIS monitor) and the case event markers. The EEG is the original 128 Hz signal in microvolts.
+VitalDB is an open dataset built by the Department of Anesthesiology and Pain Medicine of Seoul National University
+Hospital (Lee et al., 2022, Scientific Data 9:279, doi:10.1038/s41597-022-01411-5). It holds 6388 surgical cases of 6090
+patients who had non-cardiac (general, thoracic, urological or gynaecological) surgery under general anaesthesia, spinal
+anaesthesia or sedation/analgesia at Seoul National University Hospital. During each case the Vital Recorder program
+stored the signals of the monitoring devices in use (196 parameters in total, 16 to 129 per case) in one `.vital` case
+file; perioperative patient information was taken from the hospital's electronic medical records. The brain monitor was
+a BIS Vista ("BIS Vista TM, Medtronic, Dublin, Ireland" in the record; BIS 4.1 engine), which delivers two EEG waveform
+tracks, `BIS/EEG1_WAV` and `BIS/EEG2_WAV` ("EEG wave from channel 1"
+and "... channel 2", 128 Hz, microvolts, upstream `track_names.csv`).
 
-## Participants and clinical table
+## Subjects, sessions and runs
 
-The tree holds 5552 subject directories (`sub-<caseid>`), one per upstream surgical case that carries an EEG waveform,
-and `participants.tsv` has 5552 rows. The same patient can appear in more than one case (repeat surgery); the upstream
-`subjectid` column in `participants.tsv` marks this. Clinical columns are copied as published upstream, except the
-admission and discharge offsets, which are not carried over, and the age published upstream as '>89' (given as n/a with an
-`age_over_89` flag).
+- `sub-<label>`: one patient. The label is the upstream `subjectid` ("Deidentified hospital ID of patient", 1-6090),
+  zero-padded to 4 digits.
+- `ses-case<label>`: one surgical case of that patient. The label is the upstream `caseid` (assigned at random upstream,
+  1-6388), zero-padded to 4 digits. A patient who was operated on more than once has one session per included case.
+- `task-surgery`: the continuous recording of the case during surgery and anaesthesia (VitalDB has no experimental task).
+- `run-NN`: one gap-free segment of the case's EEG track, numbered in time order within the case (see "Conversion").
 
-## What is included
+The tree holds 5331 patients (`participants.tsv`, 5331 rows) and 5552 sessions (one per included case). 181 patients have
+more than one included case (161 have 2, 13 have 3, 3 have 4, 1 has 5, 2 have 6 and 1 has 12). Upstream VitalDB states
+6388 cases of 6090 patients; this dataset has fewer because only cases with a convertible BIS EEG waveform were converted:
+759 upstream patients have no such case.
 
-- `sub-*/eeg/*_eeg.bdf`: BIS EEG channels `EEG1_WAV` and `EEG2_WAV` at 128 Hz, stored as 24-bit BDF with a 0.05 uV digital step
-  (the upstream values lie on this grid; values are not filtered, resampled or re-referenced).
-- `sub-*/eeg/*_events.tsv`: the upstream case event markers (case started, surgery started, surgery finished, case finished).
-- `participants.tsv` / `participants.json`: upstream clinical table.
+## Files
+
+- `sub-*/ses-*/eeg/*_eeg.bdf`: channels `EEG1_WAV` and `EEG2_WAV`, 128 Hz, 24-bit BDF with a 0.05 uV digital step. The
+  upstream sample values lie on this grid and were written unchanged (no filtering, resampling or re-referencing).
+- `sub-*/ses-*/eeg/*_events.tsv`: the upstream case event markers ("Case started", "Surgery started", "Surgery finished",
+  "Case finished"). Each marker is in the events file of the run during which it occurred, or of the nearest run, with
+  its onset in seconds from the first sample of that run (negative: before it).
+- `sub-*/ses-*/*_scans.tsv`: duration of each run and its start (`onset_in_case`) in seconds after the first converted
+  EEG sample of the case, on the upstream relative clock.
+- `participants.tsv`: per patient, `sex` (identical across a patient's cases) and `n_cases` (sessions in this dataset).
+- `sub-*/sub-*_sessions.tsv`: per case, the other columns of the upstream `clinical_data.csv` as published (case,
+  anaesthesia and operation start/end offsets, age, height, weight, ASA class, department, diagnosis, operation,
+  preoperative laboratory values, intra-operative fluids and drugs, outcomes). The upstream age '>89' is given as n/a with
+  `age_over_89` = 1. The admission and discharge offsets (`adm`, `dis`) and `casestart` (always 0) were not carried
+  over. Column descriptions are in `sessions.json`.
 
 ## What was left out
 
-All other upstream tracks, including the BIS-derived numeric tracks (BIS index, SQI, EMG power, SR, SEF, total power) and the arterial, ECG, plethysmography, ventilator, anaesthesia machine and infusion devices, cerebral oximetry
-tracks, the laboratory table, and the upstream cases that cannot be converted losslessly and the recordings in which both channels are constant over the whole file. Of the 6388 upstream cases, 5552 are included and 836 are not: 822 have no BIS EEG waveform in the released file, 7 have EEG
-channel 1 and channel 2 packets that do not line up in time, 5 have samples that do not lie on the 0.05 uV grid, and
-2 have amplitudes beyond the range of the BDF encoding used here. In addition, 8 recording(s) (4.91 h) in which both channels are constant over the whole file were left out. Upstream absolute timestamps are not carried (upstream
-had already shifted them). Admission and discharge offsets were not carried over.
+- Every other upstream track: the BIS numeric tracks (BIS index, SQI, EMG power, suppression ratio, spectral edge
+  frequency, total power) and all tracks of the other devices (patient monitor, ECG, arterial and plethysmography
+  waveforms, anaesthesia machine and ventilator, infusion pumps, cardiac output monitors, cerebral oximeter, rapid infusion
+  system). The BIS numeric tracks were first converted to compressed physio tables and then removed, because NEMAR's
+  identifier screen cannot read `.tsv.gz` files.
+- The upstream laboratory table (`lab_data.csv`) and the original `.vital` files.
+- 836 of the 6388 upstream cases: 822 have no BIS EEG waveform track in the released case file (the paper's Table 1 lists
+  the BIS Vista in 5566 cases), 7 have channel 1 and channel 2 packets that do not line up in time, 5 have samples that do
+  not lie on the 0.05 uV grid, and 2 have amplitudes beyond the range of the BDF encoding used here.
+- 8 recordings (4.91 h) in 4 included cases in which both channels are constant over the whole file. Their run numbers
+  were not reused, so these 4 cases have gaps in their run numbers, and 7 event markers that were attached to them are
+  not in the tree.
 
 ## Conversion
 
-Upstream `.vital` files were read with a small custom reader and the EEG samples written unchanged. A new recording (`run-NN`)
-starts wherever the upstream EEG track has a time gap longer than 1 s or contains missing (NaN) samples; those samples are
-dropped, not filled, and runs shorter than 1 s are dropped. 2355 subject(s) have more than one run; 8892 recordings in total.
-Gaps shorter than 1 s between packets are treated as clock jitter and not marked. Non-finite samples are treated like missing
-samples.
+The upstream `.vital` files were read with a small custom reader and the EEG samples written unchanged. A new run starts
+wherever the upstream EEG track has a time gap longer than 1 s or contains missing (NaN) or non-finite samples; those
+samples are dropped, not filled, and segments shorter than 1 s are dropped. Gaps shorter than 1 s between packets are
+treated as clock jitter and not marked. 2352 of the 5552 cases have more than one run; there are 8892 recordings in total.
+Upstream shifted all times so that each case file starts at 0. In the BDF headers the patient and recording fields hold
+only the placeholder "X", and the start date and time are fixed at 01.01.85 00.00.00.
 
 ## Recording hours
 
-Measured from the converted files: 18036.4 hours of EEG (8892 recordings). This is the length of the EEG track, not the
-duration of each case (the summed upstream case durations of the included cases are 18260.7 hours).
+18036.39 hours of EEG in 8892 recordings, summed from the BDF headers (number of data records times record duration). This
+is the length of the EEG track, not the length of the cases (the upstream case durations of the included cases sum to
+18260.7 hours).
 
-## Licence and ethics
+## Licence, ethics and use
 
-Licence CC-BY-4.0, as stated on the upstream PhysioNet page. Ethics statement and approval number are quoted from the upstream
-record in `dataset_description.json`. The upstream VitalDB data-use text additionally asks users not to attempt to identify any person from the data.
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International), as stated on the PhysioNet page of VitalDB 1.0.0,
+the copy this deposit was converted from (open access). The provider's own website (vitaldb.net) offers its copy under
+separate terms that additionally ask users not to attempt to identify any person from the data; please respect that too.
 
+Ethics, quoted from the PhysioNet record and in `EthicsApprovals` of `dataset_description.json`: "The acquisition and free
+disclosure of the data was approved by the Institutional Review Board of Seoul National University Hospital
+(H-1408-101-605). The study was also registered at clinicaltrials.gov (NCT02914444). Written informed consent was waived
+due to anonymity of the data. Data collection was performed in accordance with relevant guidelines and regulations of the
+institutional Ethics Committee."
 
-## Citation and contact
+## Source and citation
 
-Hyung-Chul Lee, Chul-Woo Jung. "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients". https://physionet.org/content/vitaldb/1.0.0/. This deposit is a signal-identical BIDS conversion of that release.
+Lee, H.-C., Jung, C.-W. (2022). VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients
+(version 1.0.0). PhysioNet. https://doi.org/10.13026/czw8-9p62
 
-## Source
-
-Lee, H.-C., Jung, C.-W. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients (version 1.0.0).
-PhysioNet. https://doi.org/10.13026/czw8-9p62. Paper: https://doi.org/10.1038/s41597-022-01411-5
-
-## Licence and ethics status (2026-12-05)
-
-- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: The acquisition and free disclosure of the data was approved by the Institutional Review Board of Seoul National University Hospital (H-1408-101-605). The study was also registered at clinicaltrials.gov (NCT02914444). Written informed consent was waived due to anonymity of the data. Data collection was performed in accordance with relevant guidelines and regulations of the institutional Ethics Committee. (PhysioNet project page, Ethics section).
-
-## At a glance
-
-- 5552 participant(s); 8892 EEG recording(s); task(s): surgery; device (sidecar): Covidien BIS Vista; sampling 128 Hz (conversion is signal-identical; details in Conversion above).
+Lee, H.-C., Park, Y., Yoon, S. B., Yang, S. M., Park, D., Jung, C.-W. (2022). VitalDB, a high-fidelity multi-parameter
+vital signs database in surgical patients. Scientific Data 9, 279. https://doi.org/10.1038/s41597-022-01411-5

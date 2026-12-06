@@ -1,3 +1,12 @@
+1.1.0 2026-12-06
+  - One subject per patient: sub- labels are now the upstream subjectid (de-identified hospital patient id), and each surgical case is a session ses-case<caseid>. Before, each case was its own subject, so 181 patients with several operations had 2 to 12 subject labels (5552 labels for 5331 patients).
+  - participants.tsv now has one row per patient (sex, n_cases); the per-case clinical columns moved to sub-*/sub-*_sessions.tsv (described in sessions.json).
+  - scans.tsv moved into each session; column onset_from_first_run renamed onset_in_case.
+  - EEG sidecar: Manufacturer Medtronic (as named in the upstream record), SoftwareVersions BIS 4.1 engine, InstitutionName added.
+  - EthicsApprovals now holds only the verbatim upstream statement (a trailing source note was removed).
+  - README rewritten: what VitalDB is, label key, converted and left-out tracks and cases.
+  - Recording files are unchanged (renamed only).
+
 1.0.1 2026-12-05
   - normalized SourceDatasets DOI to bare identifier.
   - added README citation section.

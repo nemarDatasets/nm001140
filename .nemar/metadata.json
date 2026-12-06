@@ -47,8 +47,8 @@
     ".tsv",
     ".yml"
   ],
-  "description": "This dataset is a BIDS-EEG conversion of the VitalDB open database, containing intra-operative two-channel frontal EEG recorded by a BIS monitor from surgical patients at Seoul National University Hospital. It includes 8892 recordings from 5552 surgical cases (about 18,036 hours at 128 Hz), along with case event markers and a clinical participants table. The conversion is signal-identical to the upstream PhysioNet release.",
-  "methods_description": "EEG was recorded at 128 Hz with a Covidien BIS Vista monitor during surgery and anaesthesia. Upstream .vital files were read with a custom reader and the samples were written unchanged to 24-bit BDF with a 0.05 uV digital step. A new run begins wherever the EEG track has a gap longer than 1 s or missing samples. Runs shorter than 1 s were dropped.",
+  "description": "This dataset is a BIDS-EEG conversion of the VitalDB open database, containing intra-operative two-channel EEG recorded by a BIS monitor from surgical patients at Seoul National University Hospital. It includes 8892 recordings from 5552 surgical cases of 5331 patients (about 18,036 hours at 128 Hz); each patient is one BIDS subject and each surgical case one session, with case event markers and the upstream clinical table. The two BIS EEG waveform tracks are written sample for sample as published in the upstream PhysioNet release; all other upstream tracks were left out.",
+  "methods_description": "EEG was recorded at 128 Hz with a BIS Vista monitor (Medtronic) during surgery and anaesthesia. Upstream .vital files were read with a custom reader and the samples were written unchanged to 24-bit BDF with a 0.05 uV digital step. A new run begins wherever the EEG track has a gap longer than 1 s or missing samples. Segments shorter than 1 s were dropped.",
   "keywords": [
     {
       "term": "EEG"
