@@ -1,3 +1,9 @@
+1.1.1 2026-12-11
+  - Metadata-only revision answering NEMAR review UID 222508: updated Name in dataset_description.json, the README.md heading, and .nemar/metadata.json title to "VitalDB: intra-operative BIS EEG subset in surgical patients" so the public title identifies the BIS EEG subset rather than advertising the full multi-parameter VitalDB database.
+  - Retained the full original upstream title ("VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients") and version 1.0.0 DOI (10.13026/czw8-9p62) in the README.md opening, Source and citation section, HowToAcknowledge, and SourceDatasets, keeping the included perioperative clinical tables (participants.tsv, sub-*/sub-*_sessions.tsv, sessions.json) and omitted signals explicit.
+  - Added .gitattributes so JSON, TSV, HTML, VHDR, VMRK, Markdown, README and CHANGES stay in regular Git. No recording files or sidecars changed.
+  - Version in dataset_description.json set to 1.1.1 (was 1.1.0).
+
 1.1.0 2026-12-06
   - One subject per patient: sub- labels are now the upstream subjectid (de-identified hospital patient id), and each surgical case is a session ses-case<caseid>. Before, each case was its own subject, so 181 patients with several operations had 2 to 12 subject labels (5552 labels for 5331 patients).
   - participants.tsv now has one row per patient (sex, n_cases); the per-case clinical columns moved to sub-*/sub-*_sessions.tsv (described in sessions.json).

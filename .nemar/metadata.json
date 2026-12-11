@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
+  "title": "VitalDB: intra-operative BIS EEG subset in surgical patients",
   "description": "Intra-operative two-channel EEG recorded from the BIS monitor in surgical patients at Seoul National University Hospital, converted to BIDS-EEG from VitalDB version 1.0.0. It covers 5331 patients and 5552 surgical cases (about 18,036 hours of 128 Hz EEG in 8892 recordings), with case event markers and a clinical table with perioperative information. Other VitalDB tracks were left out of the conversion. The listed authors (Lee, Jung) are those of the PhysioNet release (doi:10.13026/czw8-9p62) from which the data were converted; the associated Scientific Data paper (doi:10.1038/s41597-022-01411-5) additionally lists Park, Yoon, Yang and Park as authors.",
   "methods_description": "EEG was recorded with a BIS Vista monitor (two waveform channels, 128 Hz) by the Vital Recorder program during surgery under general anaesthesia, spinal anaesthesia or sedation. Upstream .vital files were read and the samples written unchanged to 24-bit BDF. A new run starts wherever the EEG track has a gap longer than 1 s or missing samples.",
   "license": "CC-BY-4.0",
