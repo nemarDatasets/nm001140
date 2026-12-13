@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "enriched",
+  "pipeline_stage": "validated",
   "title": "VitalDB: intra-operative BIS EEG subset in surgical patients",
-  "description": "This dataset is a BIDS-EEG conversion of the intra-operative two-channel BIS EEG waveforms (128 Hz) from VitalDB, an open database of surgical patients at Seoul National University Hospital. It contains 8,892 recordings from 5,552 surgical cases of 5,331 patients, totaling about 18,036 hours, along with case event markers and perioperative clinical tables. Other VitalDB device and numeric tracks, laboratory data, and original .vital files are omitted.",
-  "methods_description": "EEG was recorded with a BIS Vista monitor (two channels, 128 Hz) through the Vital Recorder program during surgery under general anaesthesia, spinal anaesthesia or sedation. The original .vital files were read with a custom reader and the samples were written unchanged to BDF. A new run starts wherever the EEG track has a gap longer than 1 s or contains missing samples. Clinical information came from the hospital's electronic medical records.",
+  "description": "This dataset is a BIDS-EEG conversion of the intra-operative two-channel BIS EEG subset of VitalDB, an open database from Seoul National University Hospital. It contains 8,892 recordings (128 Hz, about 18,036 hours) from 5,552 surgical cases of 5,331 patients under general anaesthesia, spinal anaesthesia or sedation. Case event markers and perioperative clinical tables are included. All other VitalDB device and numeric tracks are omitted.",
+  "methods_description": "EEG was recorded with a BIS Vista monitor (two channels, 128 Hz) through the Vital Recorder program during surgery. The upstream .vital files were converted to 24-bit BDF with samples written unchanged. A new run begins at any time gap longer than 1 s or at missing samples. Perioperative clinical data were taken from the hospital electronic medical records.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,25 +17,21 @@
       "term": "EEG"
     },
     {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "Bispectral Index"
-    },
-    {
       "term": "Consciousness Monitors",
       "subject_scheme": "MeSH"
     },
     {
-      "term": "intraoperative monitoring"
-    },
-    {
-      "term": "Anesthesia",
+      "term": "Anesthesia, General",
       "subject_scheme": "MeSH"
     },
     {
+      "term": "intra-operative monitoring"
+    },
+    {
       "term": "surgical patients"
+    },
+    {
+      "term": "bispectral index monitor"
     }
   ],
   "related_identifiers": [
@@ -47,7 +43,7 @@
     {
       "identifier": "10.1038/s41597-022-01411-5",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm001140",
@@ -75,5 +71,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "bf7acd9e94d28ee6c953cfddc21f684d99af9cf507a92403cb90cd8a24ce2fb5"
+  "source_hash": "416d88a0597eb24c8de764b130a11fbd3ff98ba6595cdc103773b9c6bf571661"
 }
