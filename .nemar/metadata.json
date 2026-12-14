@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "VitalDB: intra-operative BIS EEG subset in surgical patients",
-  "description": "This dataset is a BIDS-EEG conversion of the intra-operative two-channel BIS EEG subset of VitalDB, an open database from Seoul National University Hospital. It contains 8,892 recordings (128 Hz, about 18,036 hours) from 5,552 surgical cases of 5,331 patients under general anaesthesia, spinal anaesthesia or sedation. Case event markers and perioperative clinical tables are included. All other VitalDB device and numeric tracks are omitted.",
-  "methods_description": "EEG was recorded with a BIS Vista monitor (two channels, 128 Hz) through the Vital Recorder program during surgery. The upstream .vital files were converted to 24-bit BDF with samples written unchanged. A new run begins at any time gap longer than 1 s or at missing samples. Perioperative clinical data were taken from the hospital electronic medical records.",
+  "description": "A BIDS-EEG conversion of the intra-operative two-channel BIS EEG subset of VitalDB, an open database from Seoul National University Hospital. It contains 8,892 recordings (about 18,036 hours, 128 Hz) from 5,552 surgical cases of 5,331 patients, with case event markers and perioperative clinical tables. Other VitalDB device and numeric tracks are omitted.",
+  "methods_description": "EEG was recorded with a BIS Vista monitor (two channels, 128 Hz) using the Vital Recorder program during surgery under general anaesthesia, spinal anaesthesia or sedation. Upstream .vital files were read with a custom reader and the samples written unchanged to 24-bit BDF. A new run starts at any gap longer than 1 s or at missing samples.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,21 +17,21 @@
       "term": "EEG"
     },
     {
-      "term": "Consciousness Monitors",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "Anesthesia, General",
-      "subject_scheme": "MeSH"
+      "term": "Bispectral index"
     },
     {
       "term": "intra-operative monitoring"
     },
     {
-      "term": "surgical patients"
+      "term": "Anesthesia",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000758"
     },
     {
-      "term": "bispectral index monitor"
+      "term": "surgery"
+    },
+    {
+      "term": "vital signs"
     }
   ],
   "related_identifiers": [
@@ -71,5 +71,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "416d88a0597eb24c8de764b130a11fbd3ff98ba6595cdc103773b9c6bf571661"
+  "source_hash": "f3937e6521eba3a2f3dc9cfd18a4c8ecdc3aebe9596d9302a352be278a340ca9"
 }
