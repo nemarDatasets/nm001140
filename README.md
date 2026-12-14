@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001140-blue)](https://doi.org/10.82901/nemar.nm001140)
+
 # VitalDB: intra-operative BIS EEG subset in surgical patients
 
 **Scope of this NEMAR deposit:** this dataset contains the intra-operative two-channel BIS EEG subset (`BIS/EEG1_WAV` and `BIS/EEG2_WAV`, 128 Hz, 8,892 BDF recordings across 5,552 surgical cases of 5,331 patients, 18,036.39 h) converted to BIDS-EEG from VitalDB version 1.0.0 on PhysioNet (original source title: *"VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients"*, version 1.0.0, https://doi.org/10.13026/czw8-9p62, CC-BY-4.0). It is not the full multi-parameter VitalDB database: only the two BIS EEG waveform tracks, the case event markers (`*_events.tsv`), and the perioperative clinical tables (`participants.tsv` and per-case `sub-*/sub-*_sessions.tsv` / `sessions.json`) are included; all other 194 VitalDB device and numeric tracks, `lab_data.csv`, and the original `.vital` files are omitted (see "Files" and "What was left out").
